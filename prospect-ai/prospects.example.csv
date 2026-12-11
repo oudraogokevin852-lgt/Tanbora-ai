@@ -1,2 +1,25 @@
-name,country,city,email,language,source,notes,status,last_contacted,opt_out
-Restaurant Exemple,Burkina Faso,Ouagadougou,contact@example.com,fr,site officiel,Exemple à remplacer,new,,false
+name,country,city,email,phone,language,source_url,notes,status,last_contacted,opt_out
+Don Pedro,Douala,Cameroun,donpedro.dla@gmail.com,+237 688 12 12 12,fr,https://www.donpedro-dla.com/contact,Adresse e-mail publiée sur la page officielle de contact; vérifier avant envoi,new,,false
+Restaurant Bombay Masala,Douala,Cameroun,,+237 233 42 49 39,fr,https://fr.businesslist.co.cm/category/restaurants/city%3Adouala,Annuaire public; e-mail à rechercher sur le site officiel,new,,false
+Le Tournebroche,Douala,Cameroun,,+237 33 42 26 01,fr,https://fr.businesslist.co.cm/category/restaurants/city%3Adouala,Annuaire public; e-mail à confirmer,new,,false
+Restaurant Mai Thai,Douala,Cameroun,,+237 699 91 33 17,fr,https://fr.businesslist.co.cm/category/restaurants/city%3Adouala,Annuaire public; e-mail à rechercher,new,,false
+Restaurant 5 Fourchettes,Douala,Cameroun,,+237 655 44 14 14,fr,https://www.google.com/maps,Contact téléphonique public; e-mail à rechercher,new,,false
+Saga Africa Restaurant,Douala,Cameroun,,+237 696 00 18 32,fr,https://www.google.com/maps,Contact téléphonique public; e-mail à rechercher,new,,false
+La Marquise Restaurant,Douala,Cameroun,,+237 698 43 43 43,fr,https://www.google.com/maps,Contact téléphonique public; e-mail à rechercher,new,,false
+Le Grilladin Restaurant,Douala,Cameroun,,+237 694 53 63 71,fr,https://www.google.com/maps,Contact téléphonique public; e-mail à rechercher,new,,false
+Le Boj,Douala,Cameroun,,+237 659 79 55 39,fr,https://www.google.com/maps,Contact téléphonique public; e-mail à rechercher,new,,false
+Frial Café Restaurant,Dakar,Sénégal,frial@frialcafe.com,+221 77 333 21 24,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+La Pampa,Dakar,Sénégal,lapampagrill@gmail.com,+221 33 889 50 70,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Bakes Inn Fast Food et Pâtisserie,Dakar,Sénégal,info@bakesinn.com,+221 33 825 20 21,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Annapurna Indian,Dakar,Sénégal,annapurnadakar@gmail.com,+221 77 394 15 90,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Caliente,Dakar,Sénégal,info@calientedakar.com,+221 77 381 76 39,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+La Playa,Dakar,Sénégal,restaurantlaplaya221@gmail.com,+221 33 842 53 91,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Nomad Foodtruck Plateau,Dakar,Sénégal,contact@foodtrucknomad.com,+221 77 335 38 44,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Phare des Mamelles,Dakar,Sénégal,contact@pharedesmamelles.com,+221 77 343 72 72,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Restaurant La Pointe des Almadies,Dakar,Sénégal,info@restaurantlapointe.com,+221 33 820 01 40,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Sushi Express,Dakar,Sénégal,sushiexpress201@gmail.com,+221 77 860 64 03,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Trattoria da Alex,Dakar,Sénégal,info@lecolorado.com,+221 76 644 64 05,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Le Cabanon,Dakar,Sénégal,lecabanondakar@gmail.com,+221 33 820 43 00,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+Beluga,Dakar,Sénégal,reservation@beluga.sn,+221 33 823 40 40,fr,https://beluga.sn/mentions-legales/,Adresse e-mail confirmée sur le site officiel,new,,false
+Alkimia,Dakar,Sénégal,alkimia@fourchettedakar.com,+221 33 820 68 68,fr,https://mboolo.com/en/sector/restauration/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
+La Terrasse,Dakar,Sénégal,sales@terroubi.com,+221 33 839 90 40,fr,https://mboolo.com/en/restaurants/dakar,Adresse e-mail listée publiquement; vérifier avant envoi,new,,false
