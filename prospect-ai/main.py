@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import csv
 import os
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-INPUT = Path(os.environ.get("PROSPECTS_CSV", ROOT / "prospects.csv"))
+PRIVATE_INPUT = Path(os.environ.get("PROSPECTS_CSV", ROOT / "prospects.csv"))
+SAMPLE_INPUT = ROOT / "prospects.example.csv"
+INPUT = PRIVATE_INPUT if PRIVATE_INPUT.exists() else SAMPLE_INPUT
 OUT = ROOT / "output"
 TODAY = date.today()
 
@@ -58,22 +60,28 @@ def make_email(p):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     prospects = read_prospects()
-    drafts = []
-    followups = []
-    skipped = 0
+    drafts, followups, needs_email = [], [], []
+    opted_out = 0
 
     for p in prospects:
         email = (p.get("email") or "").strip()
+        phone = (p.get("phone") or "").strip()
         status = (p.get("status") or "new").strip().lower()
-        if truthy(p.get("opt_out")) or not email:
-            skipped += 1
+        if truthy(p.get("opt_out")):
+            opted_out += 1
+            continue
+        if not email:
+            if phone:
+                needs_email.append(p)
             continue
         if status == "new":
             subject, body = make_email(p)
             drafts.append({
                 "name": p.get("name", ""),
                 "email": email,
+                "phone": phone,
                 "country": p.get("country", ""),
+                "source_url": p.get("source_url", ""),
                 "subject": subject,
                 "body": body,
             })
@@ -87,7 +95,7 @@ def main():
 
     draft_path = OUT / "drafts.csv"
     with draft_path.open("w", encoding="utf-8-sig", newline="") as f:
-        fields = ["name", "email", "country", "subject", "body"]
+        fields = ["name", "email", "phone", "country", "source_url", "subject", "body"]
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(drafts)
@@ -96,13 +104,21 @@ def main():
         "# Rapport quotidien — MiamGo Prospect AI",
         "",
         f"- Date : {TODAY.isoformat()}",
+        f"- Source utilisée : {INPUT.name}",
         f"- Prospects dans la liste : {len(prospects)}",
-        f"- Brouillons préparés : {len(drafts)}",
+        f"- Brouillons préparés (à vérifier avant envoi) : {len(drafts)}",
+        f"- Prospects avec téléphone mais sans e-mail : {len(needs_email)}",
         f"- Suivis à examiner (dernier contact il y a au moins 7 jours) : {len(followups)}",
-        f"- Contacts ignorés (e-mail absent ou désinscription) : {skipped}",
+        f"- Contacts désinscrits exclus : {opted_out}",
         "",
-        "## Suivis à examiner",
+        "## Prospects à contacter par téléphone / à compléter en e-mail",
     ]
+    if needs_email:
+        for p in needs_email:
+            report.append(f"- {p.get('name','(sans nom)')} — {p.get('phone','')} — {p.get('country','')} — source : {p.get('source_url','')}")
+    else:
+        report.append("- Aucun.")
+    report += ["", "## Suivis à examiner"]
     if followups:
         for p in followups:
             report.append(f"- {p.get('name','(sans nom)')} — {p.get('email','')} — {p.get('country','')}")
@@ -111,8 +127,9 @@ def main():
     report += [
         "",
         "## À faire",
-        "- Ouvrir output/drafts.csv et vérifier chaque message avant envoi.",
-        "- Mettre à jour le statut et last_contacted après un envoi réel.",
+        "- Vérifier que chaque adresse e-mail est toujours publiée et correcte.",
+        "- Ouvrir output/drafts.csv et relire chaque message avant tout envoi.",
+        "- Mettre à jour status et last_contacted après un envoi réel.",
         "- Enregistrer immédiatement toute demande de désinscription dans opt_out.",
         "",
         "**Sécurité : aucun e-mail n'a été envoyé par ce programme.**",
