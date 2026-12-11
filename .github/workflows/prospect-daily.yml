@@ -1,0 +1,29 @@
+name: MiamGo Prospect AI — rapport quotidien
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  daily-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer le rapport et les brouillons
+        run: python prospect-ai/main.py
+      - name: Publier les résultats comme artefact privé du workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: miamgo-prospect-report
+          path: prospect-ai/output/
+          if-no-files-found: error
+          retention-days: 14
