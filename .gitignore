@@ -1,0 +1,11 @@
+# MiamGo Prospect AI — données privées, ne jamais publier
+prospect-ai/prospects.csv
+prospect-ai/output/
+prospect-ai/*.sqlite
+prospect-ai/*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
