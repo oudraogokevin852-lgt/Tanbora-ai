@@ -24,7 +24,7 @@ Assistant de prospection léger pour MiamGo Africa, installé dans ce sous-dossi
 Ne publiez pas de données personnelles ou de fichiers contenant des prospects dans un dépôt public. Pour des données réelles, rendez le dépôt privé ou gardez le fichier `prospects.csv` hors du dépôt.
 
 ## Automatisation quotidienne
-Le workflow `.github/workflows/prospect-daily.yml` lance le rapport chaque jour à 07:00 UTC (10:00 au Burkina Faso). Le rapport est téléversé comme artefact GitHub Actions. Il peut aussi être lancé manuellement depuis l'onglet Actions.
+Le workflow `.github/workflows/prospect-daily.yml` lance le rapport chaque jour à 07:00 UTC (07:00 au Burkina Faso). Le rapport est téléversé comme artefact GitHub Actions. Il peut aussi être lancé manuellement depuis l'onglet Actions.
 
 ## Prochaine étape pour une vraie automatisation
 Une source de prospects autorisée et une intégration Gmail API devront être configurées séparément. Les envois resteront soumis à validation humaine, avec déduplication, gestion des rebonds et respect des demandes de désinscription.
