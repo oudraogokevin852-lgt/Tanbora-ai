@@ -1,19 +1,20 @@
 # KORI BOT
 
-KORI BOT est le prototype serveur de l'assistant commercial WhatsApp de KORI AI.
+KORI BOT est le prototype serveur de l'assistant commercial WhatsApp de KORI AI. L'offre commerciale de base présentée par le bot est l'installation d'un assistant IA à partir de 70 000 FCFA, après validation du périmètre.
 
 ## Ce qui est inclus
 
 - Webhook Meta WhatsApp Cloud API : vérification GET et réception POST.
 - Réponse automatique aux messages texte.
 - Réponses commerciales de secours si aucune clé IA n'est configurée.
+- Présentation de l'offre d'installation d'un assistant IA à partir de 70 000 FCFA, sous réserve de validation du périmètre.
 - Réponses générées par OpenAI si une clé API valide est ajoutée.
 - Vérification facultative de la signature Meta avec `META_APP_SECRET`.
 - Endpoint de santé : `/api/health`.
 
 ## Important
 
-Le dépôt contient le code source uniquement. Le bot n'est pas encore connecté à un numéro WhatsApp et aucun déploiement n'a été effectué.
+Le dépôt contient le code source uniquement. Le bot n'est pas encore connecté à un numéro WhatsApp et aucun déploiement n'a été effectué. La prospection automatique d'entreprises dans tous les pays n'est pas incluse dans ce prototype : elle nécessitera un module distinct, des sources de contacts professionnels conformes et une validation des messages avant tout envoi.
 
 Pour l'activer, il faudra :
 1. Un compte Meta développeur et une application configurée pour WhatsApp Cloud API.
