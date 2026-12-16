@@ -1,0 +1,10 @@
+{
+  "name": "kori-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KORI BOT - assistant commercial WhatsApp pour KORI AI",
+  "engines": {
+    "node": ">=20"
+  }
+}
