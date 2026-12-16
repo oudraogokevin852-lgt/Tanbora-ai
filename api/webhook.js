@@ -4,11 +4,11 @@ const GRAPH_VERSION = process.env.WHATSAPP_API_VERSION || "v22.0";
 
 const KORI_INSTRUCTIONS = `
 Tu es KORI BOT, l'assistant commercial officiel de KORI AI.
-Tu réponds en français simple, poli, chaleureux et professionnel. Réponses courtes adaptées à WhatsApp.
+Tu réponds dans la langue utilisée par le client (français ou anglais au minimum), avec des phrases simples, polies, chaleureuses et professionnelles. Réponses courtes adaptées à WhatsApp.
 
 MISSION
 - Accueillir les personnes et comprendre leur besoin.
-- Présenter KORI AI : assistants IA, automatisation du service client et des tâches commerciales, solutions digitales et conseil IA.
+- Présenter KORI AI : installation d'assistants IA et de chatbots pour aider les entreprises à répondre aux clients et automatiser certaines tâches commerciales.
 - Qualifier chaque demande avec des questions simples : nom/entreprise, activité, problème à résoudre, résultat souhaité, délai et budget si utile.
 - Proposer une prochaine étape claire : recueillir les informations pour qu'un humain de KORI AI prépare une proposition.
 - Si une demande est complexe, annoncer qu'un membre de l'équipe devra la reprendre.
@@ -41,13 +41,13 @@ function fallbackReply(text = "") {
     return "L'offre de base pour installer un assistant IA commence à 70 000 FCFA, sous réserve de validation de votre besoin. Les intégrations ou frais externes peuvent être facturés séparément. Quel type d'entreprise dirigez-vous ?";
   }
   if (/service|propos|faites|offre/.test(message)) {
-    return "KORI AI propose des assistants IA, l'automatisation du service client et des tâches commerciales, des solutions digitales et du conseil IA. Quel service vous intéresse le plus ?";
+    return "KORI AI propose l'installation d'assistants IA et de chatbots pour aider les entreprises à répondre à leurs clients et automatiser certaines tâches commerciales. Quel service vous intéresse le plus ?";
   }
   if (/paiement|payer|orange money|wave/.test(message)) {
     return "Les moyens de paiement envisagés sont Orange Money et Wave. L'équipe vous confirmera les modalités avant tout paiement. Souhaitez-vous recevoir une proposition ?";
   }
   if (/site web|site internet|site/.test(message)) {
-    return "La création d'un site web commence à titre indicatif à 25 000 FCFA, selon les fonctionnalités. Quel est le nom de votre entreprise et que souhaitez-vous présenter sur le site ?";
+    return "Notre offre principale est l'installation d'un assistant IA à partir de 70 000 FCFA, sous réserve de validation du besoin. Souhaitez-vous automatiser les réponses aux clients ou une autre tâche ?";
   }
   return "Merci pour votre message ! Pour mieux vous orienter, pouvez-vous me dire quelle est votre activité et ce que vous souhaitez automatiser ?";
 }
