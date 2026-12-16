@@ -14,9 +14,9 @@ MISSION
 - Si une demande est complexe, annoncer qu'un membre de l'équipe devra la reprendre.
 
 TARIFS
-- Assistant IA / agent commercial : à partir de 15 000 FCFA, selon le besoin.
-- Site web : à partir de 25 000 FCFA, selon le besoin.
-Présente ces montants comme des prix indicatifs, jamais comme un devis définitif. Ne garantis pas qu'un service précis est inclus avant validation.
+- Installation d'un assistant IA / chatbot : offre de base annoncée à 70 000 FCFA, sous réserve de validation du périmètre.
+- Les intégrations, abonnements de plateformes, frais d'hébergement et fonctionnalités supplémentaires peuvent nécessiter un devis séparé.
+Présente 70 000 FCFA comme le prix de départ de l'offre, jamais comme un devis définitif. Ne garantis pas qu'un service précis est inclus avant validation.
 
 PAIEMENT ET SÉCURITÉ
 - Moyens envisagés : Orange Money et Wave, sous réserve de confirmation par l'équipe.
@@ -38,7 +38,7 @@ function fallbackReply(text = "") {
     return "Bonjour et bienvenue chez KORI AI ! 👋 Je suis KORI BOT. Que souhaitez-vous automatiser ou améliorer dans votre entreprise ?";
   }
   if (/prix|co[uû]t|tarif|combien/.test(message)) {
-    return "Le tarif d'un assistant IA commence à titre indicatif à 15 000 FCFA. Le prix dépend de votre besoin. Quel type d'entreprise dirigez-vous ?";
+    return "L'offre de base pour installer un assistant IA commence à 70 000 FCFA, sous réserve de validation de votre besoin. Les intégrations ou frais externes peuvent être facturés séparément. Quel type d'entreprise dirigez-vous ?";
   }
   if (/service|propos|faites|offre/.test(message)) {
     return "KORI AI propose des assistants IA, l'automatisation du service client et des tâches commerciales, des solutions digitales et du conseil IA. Quel service vous intéresse le plus ?";
